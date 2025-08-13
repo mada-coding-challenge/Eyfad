@@ -37,7 +37,7 @@ function MedicalTerms() {
       const response = await axios.post(
         "https://api.openai.com/v1/chat/completions",
         {
-          model: "gpt-4",
+          model: "gpt-3.5-turbo",
           messages: [
             {
               role: "system",
@@ -62,6 +62,8 @@ function MedicalTerms() {
         {
           headers: {
             Authorization: `Bearer ${OPENAI_API_KEY}`,
+            
+            
           },
         }
       );
@@ -69,7 +71,7 @@ function MedicalTerms() {
       setResult(response.data.choices[0].message.content);
     } catch (error) {
       console.error("Error fetching details:", error);
-      setError("فشل في جلب تفاصيل المصطلح الطبي. يرجى المحاولة مرة أخرى.");
+      setError(`فشل في جلب تفاصيل المصطلح الطبي. يرجى المحاولة مرة أخرى. ${OPENAI_API_KEY}`);
     } finally {
       setLoading(false); 
     }
@@ -168,6 +170,7 @@ function MedicalTerms() {
               description={
                 <div style={{ direction: "rtl", textAlign: "right" }}>
                   {formatResult(result)} {/* Format and display the result */}
+                  
                 </div>
               }
             />
